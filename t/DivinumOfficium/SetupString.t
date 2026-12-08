@@ -253,6 +253,14 @@ is(
   "Thou shalt make them princes.\n",
   'A pattern is read as it is written in the text of another language'
 );
-is(substituted("Et ídeo, fratres.\n", 's/ideo/ítaque/', 'Latin-Bea'), "Et ítaque, fratres.\n", 'The Latin of the Bea psalter is the Latin');
+
+# A language shows the Latin's text of a section that neither it nor its
+# fallback language has: there a pattern is read as in the Latin.
+my $la_q = setupstring('Latin', 'Sancti/01-09.txt');
+is(sec($la_q, 'Communio'), 'Et ídeo, fratres, gaudéte.', 'The Latin reads an unaccented pattern without accents');
+is(sec($la_q, 'Oratio'), 'Constítues eos Príncipes.', 'The Latin reads a pattern that matches as it is written');
+my $hu_q = setupstring('Magyar', 'Sancti/01-09.txt');
+is(sec($hu_q, 'Communio'), 'Et ídeo, fratres, gaudéte.', 'The Latin text in the column of another language is read as the Latin');
+is(sec($hu_q, 'Oratio'), 'Thou shalt make them princes.', 'The text of the fallback language is not');
 
 done_testing;

@@ -1,0 +1,21 @@
+[Officium]
+De Sancto Q.
+
+[Rank]
+;;Simplex;;1.1
+
+[Name]
+Sancti Q.
+
+[Graduale]
+Ítaque, fratres, state.
+Et ídeo, fratres, gaudéte.
+
+[Communio]
+@:Graduale:s/.*(Et ideo)/$1/s
+
+[Lectio]
+Constítues eos príncipes.
+
+[Oratio]
+@:Lectio:s/prínc/Prínc/g

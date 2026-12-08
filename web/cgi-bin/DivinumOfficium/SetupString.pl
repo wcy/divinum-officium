@@ -501,11 +501,11 @@ sub process_conditional_lines {
 # the patterns were written for the texts as they were ("Et ideo", "Itaque"),
 # and the texts now carry accents ("Et ídeo", "Ítaque"). A vowel becomes the
 # vowel or its acute ([eé]), a class takes the acute of each vowel in it, and
-# escapes and the heads of groups stay as they are. It is used only for the
-# Latin, whose texts the accents were put into (and Latin-Bea, which takes them
-# where it has none of its own), and only where the pattern as written does
-# not match: where it does, it may have been written to pass over an accented
-# word ("cum" for "Patri cum Filio", not "Quocúmque").
+# escapes and the heads of groups stay as they are. It is used only for a
+# Latin text, the texts the accents were put into, in whatever language's
+# column it is shown (latin_section), and only where the pattern as written
+# does not match: where it does, it may have been written to pass over an
+# accented word ("cum" for "Patri cum Filio", not "Quocúmque").
 my %acute = (
   a => 'á',
   e => 'é',
@@ -556,7 +556,8 @@ sub accent_tolerant_class($) {
 #*** do_inclusion_substitutions(\$text, $subs, $lang)
 # Performs manipulation in text from 'include' directive:
 # (de)select line(s) (numbered from 1!) or substitute text; in a Latin text
-# ($lang), a pattern that does not match is read without accents.
+# ($lang, the language of the text), a pattern that does not match is read
+# without accents.
 sub do_inclusion_substitutions(\$$;$) {
   my ($text, $subs, $lang) = @_;
 
@@ -570,10 +571,21 @@ sub do_inclusion_substitutions(\$$;$) {
     } else {
       my ($s, $r, $f) = ($+{s}, $+{r}, $+{f});
       (my $m = $f) =~ s/g//;
-      $s = accent_tolerant($s) if ($lang // '') =~ /^Latin(?:-Bea)?$/ && $s ne '' && !eval "\$\$text =~ m/$s/$m";
+      $s = accent_tolerant($s) if ($lang // '') eq 'Latin' && $s ne '' && !eval "\$\$text =~ m/$s/$m";
       eval "\$\$text =~ s/$s/$r/$f";
     }
   }
+}
+
+#*** latin_section($lang, $fname, $section, $text)
+# Whether $text, the section $section of $fname as setupstring gives it in
+# $lang, is the Latin's: a language shows the Latin's text of a section that
+# neither it nor its fallback language has.
+sub latin_section($$$$) {
+  my ($lang, $fname, $section, $text) = @_;
+  return 1 if $lang =~ m{(?:^|/)Latin$};
+  my $latin = setupstring($lang =~ /\.\.\/missa/ ? '../missa/Latin' : 'Latin', $fname, 'resolve@' => RESOLVE_WHOLEFILE);
+  return ref $latin && exists ${$latin}{$section} && (${$latin}{$section} =~ s/\n+$/\n/sr) eq $text;
 }
 
 #*** get_loadtime_inclusion(\%sections, $basedir, $lang, $ftitle, $section, $substitutions, $callerfname)
@@ -605,7 +617,9 @@ sub get_loadtime_inclusion($$$$$$$) {
   ($text = ${$inclfile}{$section}) =~ s/\n+$/\n/s if (exists ${$inclfile}{$section});
 
   if ($text) {
-    do_inclusion_substitutions($text, $substitutions, $lang);
+    my $textlang =
+      $substitutions && latin_section($lang, $ftitle ? "$ftitle.txt" : $callerfname, $section, $text) ? 'Latin' : $lang;
+    do_inclusion_substitutions($text, $substitutions, $textlang);
     return $text;
   }
   return "$ftitle:$section is missing!";
