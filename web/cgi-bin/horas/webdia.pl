@@ -558,11 +558,11 @@ sub setcell {
 
     # Open new row and/or cell
     if (columnsel($lang)) {
-      $searchind++ if ($text !~ /{omittitur}/);
+      $searchind++ if ($text !~ /{om[ií]ttitur}/);
       print "<TR>";    # unless $officium =~ /Eofficium/;
     }
     print "<TD VALIGN='TOP' WIDTH='$width%'"
-      . ($lang1 ne $lang || $text =~ /{omittitur}/ ? "" : " ID='$hora$searchind'") . ">";
+      . ($lang1 ne $lang || $text =~ /{om[ií]ttitur}/ ? "" : " ID='$hora$searchind'") . ">";
     print "<p>" if $officium =~ /Eofficium|Emissa/;
     topnext_cell(\$text, $lang) unless $popup || $officium =~ /Eofficium|Emissa/;
 
@@ -580,7 +580,7 @@ sub setcell {
     my $dId = 0;
     $searchind++ if $Ck;
 
-    if ($text =~ /Commemoratio|Suffragium/) {
+    if ($text =~ /Commemor[aá]tio|Suffr[aá]gium/) {
 
       # Merge Commemoratio et Suffragium
       # The Versicle are given in the simple tone with clef (c3) ending on (f.)
