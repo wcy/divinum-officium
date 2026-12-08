@@ -1,6 +1,7 @@
 # use strict;
 # use warnings;
 use utf8;
+use Unicode::Normalize ();
 
 sub psalmi {
   my $lang = shift;
@@ -58,6 +59,9 @@ sub psalmi_minor {
   } elsif ($version =~ /trident/i) {
     my $daytype = $dayofweek ? 'Feria' : 'Dominica';
     my %psalmlines = split(/\n|=/, $psalmi{Tridentinum});
+
+    # The keys are read without their accents: "Nona Féria" is "Nona Feria".
+    %psalmlines = map { (Unicode::Normalize::NFD($_) =~ s/\p{Mn}//gr) => $psalmlines{$_} } keys %psalmlines;
     my $psalmkey;
 
     if ($hora eq 'Prima') {
