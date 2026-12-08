@@ -1927,7 +1927,7 @@ $Amen
 [Suffragium ConclusioBMV] (rubrica cisterciensis)
 $Per eumdem
 (sed post partum) $Qui tecum 
-(sed témpore post pentecósten) $Per Dóminum
+(sed témpore post pentecósten) $Per Dominum
 
 [Comment] (rubrica cisterciensis)
 In Suffragium Vespera, the original regex included “s/$/~ /gm s/~ (\s+[VvR]\.|\s+\$|$)/$1/sg”
