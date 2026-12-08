@@ -222,4 +222,37 @@ is(
 );
 is([process_conditional_lines('Alpha', '(sed féria 7)', 'Beta')], ['Alpha'], 'A condition that does not hold');
 
+### The substitutions of an inclusion match the text with or without accents.
+#
+# The patterns of "@File:Section:s/.../.../" were written for the Latin texts as
+# they were ("Et ideo"); the texts now carry accents ("Et ídeo"). The text keeps
+# its accents, and the replacement is as written. A pattern that matches as it
+# is written keeps its meaning, and the texts of the other languages are not
+# concerned.
+
+sub substituted {
+  my ($text, $subs, $lang) = @_;
+  do_inclusion_substitutions(\$text, $subs, $lang // 'Latin');    # (the prototype is not known when this is compiled)
+  return $text;
+}
+
+is(substituted("Ítaque fratres.\nEt ídeo, fratres.\n", 's/.*(Et ideo)/$1/s'), "Et ídeo, fratres.\n", 'An unaccented pattern matches the accented text');
+is(substituted("Itaque fratres.\nEt ideo, fratres.\n", 's/.*(Et ídeo)/$1/s'), "Et ideo, fratres.\n", 'An accented pattern matches the unaccented text');
+is(substituted("Ecce sacérdos.\n", 's/(?=sacerdos)/magnus /'), "Ecce magnus sacérdos.\n", 'A lookahead keeps its syntax');
+is(substituted("cœ́lum et terra\n", 's/cœlum/caelum/'), "caelum et terra\n", 'An œ matches one with its accent');
+is(substituted("Béta\n", 's/B[aeo]ta/Beta/'), "Beta\n", 'A class takes the accented vowels of its own');
+is(substituted("Weźmijcie i jedzcie\n", 's/Weźmijcie //'), "i jedzcie\n", 'A consonant keeps its accent');
+is(substituted("Dóminus\n", 's/\\p{Lu}/X/'), "Xóminus\n", 'An escape is left as it is');
+is(
+  substituted("Quocúmque pergis.\nDeo Patri cum Fílio.\n", 's/cum/et/'),
+  "Quocúmque pergis.\nDeo Patri et Fílio.\n",
+  'A pattern that matches as it is written is not read without accents'
+);
+is(
+  substituted("Thou shalt make them princes.\n", 's/prínc/Prínc/g', 'English'),
+  "Thou shalt make them princes.\n",
+  'A pattern is read as it is written in the text of another language'
+);
+is(substituted("Et ídeo, fratres.\n", 's/ideo/ítaque/', 'Latin-Bea'), "Et ítaque, fratres.\n", 'The Latin of the Bea psalter is the Latin');
+
 done_testing;

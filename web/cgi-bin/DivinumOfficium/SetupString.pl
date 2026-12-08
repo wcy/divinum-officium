@@ -497,11 +497,68 @@ sub process_conditional_lines {
   return @output;
 }
 
-#*** do_inclusion_substitutions(\$text, $subs)
+# A substitution's pattern, made to match its text with or without accents:
+# the patterns were written for the texts as they were ("Et ideo", "Itaque"),
+# and the texts now carry accents ("Et ídeo", "Ítaque"). A vowel becomes the
+# vowel or its acute ([eé]), a class takes the acute of each vowel in it, and
+# escapes and the heads of groups stay as they are. It is used only for the
+# Latin, whose texts the accents were put into (and Latin-Bea, which takes them
+# where it has none of its own), and only where the pattern as written does
+# not match: where it does, it may have been written to pass over an accented
+# word ("cum" for "Patri cum Filio", not "Quocúmque").
+my %acute = (
+  a => 'á',
+  e => 'é',
+  i => 'í',
+  o => 'ó',
+  u => 'ú',
+  y => 'ý',
+  'æ' => 'ǽ',
+  A => 'Á',
+  E => 'É',
+  I => 'Í',
+  O => 'Ó',
+  U => 'Ú',
+  Y => 'Ý',
+  'Æ' => 'Ǽ',
+);
+
+sub accent_tolerant($) {
+  my $pattern = Unicode::Normalize::NFD(shift);
+  $pattern =~ s/([aeiouyæœAEIOUYÆŒ])\x{301}/$1/g;
+  $pattern = Unicode::Normalize::NFC($pattern);
+  $pattern =~ s{
+    ( \\[pPxN]\{[^\}]*\} | \\. | \(\?(?:<?[=!]|P?<\w+>|[a-zA-Z^-]*[:)]) )
+    | ( \[\^?\]?(?:\\.|[^\]\\])*\] )
+    | ( [aeiouyæAEIOUYÆ] )
+    | ( [œŒ] )
+  }{
+    defined $1 ? $1
+    : defined $2 ? accent_tolerant_class($2)
+    : defined $3 ? "[$3$acute{$3}]"
+    : "(?:$4\x{301}?)"
+  }gex;
+  return $pattern;
+}
+
+sub accent_tolerant_class($) {
+  my $class = shift;
+  my $add = '';
+
+  while ($class =~ /\G(?:\\.|(.))/gs) {
+    my $a = defined $1 ? $acute{$1} : undef;
+    $add .= $a if $a && index($class, $a) < 0 && index($add, $a) < 0;
+  }
+  $class =~ s/\]$/$add]/;
+  return $class;
+}
+
+#*** do_inclusion_substitutions(\$text, $subs, $lang)
 # Performs manipulation in text from 'include' directive:
-# (de)select line(s) (numbered from 1!) or substitute text
-sub do_inclusion_substitutions(\$$) {
-  my ($text, $subs) = @_;
+# (de)select line(s) (numbered from 1!) or substitute text; in a Latin text
+# ($lang), a pattern that does not match is read without accents.
+sub do_inclusion_substitutions(\$$;$) {
+  my ($text, $subs, $lang) = @_;
 
   while ($subs =~ m{(?:s/(?<s>[^/]*)/(?<r>[^/]*)/(?<f>[gism]*))|(?:(?<n>\!?)(?<b>\d+)(-(?<e>\d+))?)}go) {
     if ($+{b}) {
@@ -511,7 +568,10 @@ sub do_inclusion_substitutions(\$$) {
       my @t2 = splice(@t1, $s, $l);
       $$text = join("\n", $+{n} ? @t1 : @t2) . "\n";
     } else {
-      eval "\$\$text =~ s/$+{s}/$+{r}/$+{f}";
+      my ($s, $r, $f) = ($+{s}, $+{r}, $+{f});
+      (my $m = $f) =~ s/g//;
+      $s = accent_tolerant($s) if ($lang // '') =~ /^Latin(?:-Bea)?$/ && $s ne '' && !eval "\$\$text =~ m/$s/$m";
+      eval "\$\$text =~ s/$s/$r/$f";
     }
   }
 }
@@ -545,7 +605,7 @@ sub get_loadtime_inclusion($$$$$$$) {
   ($text = ${$inclfile}{$section}) =~ s/\n+$/\n/s if (exists ${$inclfile}{$section});
 
   if ($text) {
-    do_inclusion_substitutions($text, $substitutions);
+    do_inclusion_substitutions($text, $substitutions, $lang);
     return $text;
   }
   return "$ftitle:$section is missing!";
