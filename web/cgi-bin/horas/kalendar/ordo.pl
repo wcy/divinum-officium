@@ -50,7 +50,7 @@ sub ordo_entry {
   $c3 =~ s/Hebdomadam/Hebd/i;
   $c3 =~ s/Quadragesima/Quadr/i;
 
-  while ($c3 =~ s/([LlRr]+\d+(?: Inc[ií]pit| Inc[ií]piunt| propria| Homilia)?)(.*?(?: ex? | ut in |$))(.*)//m) {
+  while ($c3 =~ s/([LlRr]+\d+(?: [IÍ]nc[ií]pit| [IÍ]nc[ií]piunt| propria| Homilia)?)(.*?(?: ex? | ut in |$))(.*)//m) {
     $scripturaUt .= setfont($smallfont, "*$1* ") . setfont('1 maroon', "$2") . setfont(liturgical_color($3), "$3<br/>");
   }
   $scripturaUt =~ s/Hebdomadam/Hebd/i;
