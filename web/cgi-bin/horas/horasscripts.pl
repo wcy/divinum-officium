@@ -407,9 +407,9 @@ sub handleverses {
       s{\(\d+[a-z]?\)}{/:$&:/};
     }
 
-    s/\(fit reverentia\)// if $version =~ /cist/i;    # no (fit reverentia) in Cistercian
+    s/\(fit rever[eé]ntia\)// if $version =~ /cist/i;    # no (fit reverentia) in Cistercian
 
-    s{(\(.*?\))}{/:$&:/} unless $gabc;                # text in () as rubrics
+    s{(\(.*?\))}{/:$&:/} unless $gabc;                   # text in () as rubrics
 
     # Discussion #4504: For Breviarum Romanum style
     # ‡ marks mediant for Breviarum Romanum but flexa for Antiphonale
