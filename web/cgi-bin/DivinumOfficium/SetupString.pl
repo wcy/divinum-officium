@@ -6,6 +6,7 @@ use utf8;
 use Carp;
 use DivinumOfficium::FileIO qw(do_read);
 use DivinumOfficium::Date qw(monthday leapyear);
+use Unicode::Normalize ();
 
 # Read only global variables
 our $version, $datafolder;
@@ -251,9 +252,18 @@ sub get_dayname_for_condition {
   return '';
 }
 
+# A condition read without its accents: its subjects, predicates and scopes
+# are written unaccented ("feria", "tempore", "dicuntur"), and the Latin
+# texts around them now carry accents ("féria 7", "témpore pascháli").
+sub unaccented($) {
+  my $s = Unicode::Normalize::NFD(shift);
+  $s =~ s/\p{Mn}//g;
+  return Unicode::Normalize::NFC($s);
+}
+
 # parse and evaluate a condition
 sub vero($) {
-  my $condition = shift;
+  my $condition = unaccented(shift);
   my $vero;
   $condition =~ s/^\s*//;
   $condition =~ s/\s*$//;
@@ -389,8 +399,10 @@ sub process_conditional_lines {
     # Break the aliasing.
     my $line = $_;
 
-    # Check for a new condition.
-    if ($line =~ /^\s*$conditional_regex\s*(.*)$/o) {
+    # Check for a new condition, read without its accents.
+    my $plain = $line =~ /^\s*\(/ ? $line =~ s/^(\s*\([^)]*\))/unaccented($1)/er : $line;
+
+    if ($plain =~ /^\s*$conditional_regex\s*(.*)$/o) {
       my ($strength, $result, $backscope, $forwardscope) = parse_conditional($1 || '', $2, $3);
 
       # Sequel.

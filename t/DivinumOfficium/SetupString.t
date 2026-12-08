@@ -200,4 +200,26 @@ sub english_layer {
     'A reference the fallback language itself satisfies by reference is not taken over');
 }
 
+### Conditions are read without their accents.
+#
+# The keywords of a condition are unaccented ("feria", "tempore", "dicuntur");
+# the Latin texts around them carry accents, and a condition written with them
+# ("féria 7", "témpore pascháli") must mean the same. The text after a
+# condition keeps its accents.
+
+ok(vero('rúbrica 1960'), 'An accented subject is read as the unaccented one');
+ok(vero('féria 1'), 'An accented "feria" is read as "feria"');
+ok(!vero('féria 7'), 'An accented condition that does not hold');
+is(
+  [process_conditional_lines('Alpha', '(sed féria 1)', 'Ténebræ')],
+  ['Ténebræ'],
+  'An accented condition replaces the line before it; the line after keeps its accents'
+);
+is(
+  [process_conditional_lines('Alpha', 'Beta', '(sed rúbrica 1960 loco horum vérsuum dicúntur)', 'Gamma', 'Delta')],
+  [process_conditional_lines('Alpha', 'Beta', '(sed rubrica 1960 loco horum versuum dicuntur)', 'Gamma', 'Delta')],
+  'An accented scope has the scope of the unaccented one'
+);
+is([process_conditional_lines('Alpha', '(sed féria 7)', 'Beta')], ['Alpha'], 'A condition that does not hold');
+
 done_testing;
