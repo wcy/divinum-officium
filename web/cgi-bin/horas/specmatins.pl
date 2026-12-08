@@ -1875,9 +1875,9 @@ sub tferifile {
 
   if (
     exists($winit{"Responsory$i"})
-    && ( $winit{Rule} =~ /Initia cum Responsory/i
-      || $winit{'Scriptura Rule'} =~ /Initia cum Responsory/i
-      || (($winit{Rank} =~ /^Dominica/i || $winit{Scriptura} =~ /^Dominica/i) && $version !~ /Trident/i))
+    && ( $winit{Rule} =~ /In[ií]tia cum Responsory/i
+      || $winit{'Scriptura Rule'} =~ /In[ií]tia cum Responsory/i
+      || (($winit{Rank} =~ /^Dominica/i || $winit{Scriptura} =~ /^Dom[ií]nica/i) && $version !~ /Trident/i))
   ) {
     $w{"Responsory$start"} = $winit{"Responsory$i"};
   } elsif (!exists($w{"Responsory$start"}) && ($winner =~ /Tempora/ || $version !~ /Trident/i)) {
