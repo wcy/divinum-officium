@@ -113,9 +113,9 @@ sub hymnusmajor {
         && ( $dayname[0] =~ /Epi[2-6]/
           || $dayname[0] =~ /Epi1/i && $version =~ /cist/i
           || $dayname[0] =~ /Quadp/i
-          || $winner{Rank} =~ /Novembris/i
+          || $winner{Rank} =~ /Nov[eé]mbris/i
           || ($month < 5 && $version =~ /cist/i)
-          || ($winner{Rank} =~ /Octobris/i && $version !~ /cist/i))
+          || ($winner{Rank} =~ /Oct[oó]bris/i && $version !~ /cist/i))
       );
     setbuild1('Hymnus', $name);
   }
