@@ -265,11 +265,15 @@ Gut ist es, * den Herrn zu preisen.;;91
 Herr! * ich habe deine Stimme vernommen und bin voll Furcht.;;225
 Mit Pauken und im Chore * mit Saiten und Pfeifen, lobet den Herrn.;;148;149;150
 
-[Monastic Laudes 7]
+[Monastic Laudes] (feria 7)
 Handle gütig, * in Deinem Wohlwollen, o Herr!;;50
 In Deiner Wahrheit * erhöre mich, O Herr.;;142
 Gebet die Ehre * unserem Gott.;;226(1-32)
+(sed rubrica 1963)
+Gebet die Ehre * unserem Gott.;;226(1-7)
 ;;226(33-65)
+(sed rubrica 1963)
+;;226(8-27)
 Mit wohlklingenden Zymbeln, * lobet den Herrn.;;148;149;150
 
 [Monastic Vespera]

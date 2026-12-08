@@ -362,11 +362,15 @@ Il suo nome * è grande in Israele.;;75
 Signore, ho inteso * il tuo oracolo e ne sono atterrito!;;225
 Col timpano * e in coro, sugli strumenti a corda e a fiato, lodate il Signore.;;148;149;150
 
-[Monastic Laudes 7]
+[Monastic Laudes] (feria 7)
 Nel tuo buon volere, * o Signore, fa del bene a Sion;;50
 Per la tua verità: * esaudiscimi, o Signore.;;142
 Date gloria * al nostro Dio.;;226(1-32)
+(sed rubrica 1963)
+Date gloria * al nostro Dio.;;226(1-7)
 ;;226(33-65)
+(sed rubrica 1963)
+;;226(8-27)
 Con cembali * sonori lodate Dio.;;148;149;150
 
 [Monastic Vespera]

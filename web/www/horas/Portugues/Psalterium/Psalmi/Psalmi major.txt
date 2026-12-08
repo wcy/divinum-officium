@@ -364,11 +364,15 @@ Em Israel * grande é o seu nome.;;75
 Senhor, * ouvi a vossa mensagem e temi.;;225
 Com tímpano e côro, * com instrumentos de cordas e flautas, louvai a Deus.;;148;149;150
 
-[Monastic Laudes 7]
+[Monastic Laudes] (feria 7)
 Sê benigno, * Senhor, conforme a tua bondade.;;50
 Por tua fidelidade, * atende a meus rogos, Senhor.;;142
 Dai glória * ao nosso Deus.;;226(1-32)
+(sed rubrica 1963)
+Dai glória * ao nosso Deus.;;226(1-7)
 ;;226(33-65)
+(sed rubrica 1963)
+;;226(8-27)
 Com címbalos * sonoros louvai a Deus.;;148;149;150
 
 [Monastic Vespera]

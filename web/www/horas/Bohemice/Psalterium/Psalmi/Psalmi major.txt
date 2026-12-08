@@ -131,11 +131,15 @@ Dobré je * vzdávat díky Hospodinu;;91
 Pane, * slyšel jsem tvé poselství a zděsil jsem se;;225
 Tympánem a se sborem, * na strunách i varhanách, chvalte Boha.;;148;149;150
 
-[Monastic Laudes 7]
+[Monastic Laudes] (feria 7)
 Čiň dobro * ve své přízni, Pane.;;50
 Ve své pravdě * vyslyš mě, Hospodine;;142
 Dejte velebení * našemu Bohu;;226(1-32)
+(sed rubrica 1963)
+Dejte velebení * našemu Bohu;;226(1-7)
 ;;226(33-65)
+(sed rubrica 1963)
+;;226(8-27)
 Činely * sladce znějícími chvalte Boha.;;148;149;150
 
 [Cistercian Laudes] (tempore paschali nisi feria 1)

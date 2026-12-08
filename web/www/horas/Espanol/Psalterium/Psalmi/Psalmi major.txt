@@ -361,11 +361,15 @@ Es bueno * dar gracias al Señor.;;91
 Señor, he oído tu fama, * me ha impresionado tu obra.;;225
 Alabadlo con tambores y danzas, * alabadlo con trompas y flautas.;;148;149;150
 
-[Monastic Laudes 7]
+[Monastic Laudes] (feria 7)
 Señor, por tu bondad, * favorece a Sión.;;50
 Tú, que eres fiel, * escúchame, Señor.;;142
 Dad gloria * a nuestro Dios.;;226(1-32)
+(sed rubrica 1963)
+Dad gloria * a nuestro Dios.;;226(1-7)
 ;;226(33-65)
+(sed rubrica 1963)
+;;226(8-27)
 Alabadlo con platillos sonoros, * alabad al Señor.;;148;149;150
 
 [Monastic Vespera]

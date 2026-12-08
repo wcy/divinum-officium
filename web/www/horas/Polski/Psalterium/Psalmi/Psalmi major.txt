@@ -361,11 +361,15 @@ Dobrze jest * wyznawać Panu;;91
 Panie, słyszałem * słuch twój, i ulękłem się;;225
 Na bębnie * i na piszczałce: na strónach i na organiech, chwalcie Pana;;148;149;150
 
-[Monastic Laudes 7]
+[Monastic Laudes] (feria 7)
 Uczyń dobrze * w dobréj woli twojéj, Panie;;50
 W prawdzie twéj * wysłuchaj mię Panie;;142
 Dajcie wielmożność * Bogu naszemu;;226(1-32)
+(sed rubrica 1963)
+Dajcie wielmożność * Bogu naszemu;;226(1-7)
 ;;226(33-65)
+(sed rubrica 1963)
+;;226(8-27)
 Na cymbalech * głośnych: chwalcie Boga;;148;149;150
 
 [Monastic Vespera]
