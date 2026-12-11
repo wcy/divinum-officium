@@ -588,7 +588,7 @@ R/. Quón(h)i(h)am(h) ad(h)ves(h)pe(h)rá(h)scit,(h) al(h)le(h)lú(h hr)ja.(g_'/
 (sed tonus festivus major aut tonus solemnis)
 {gabc:Psalterium/Festis_major/hy--te_lucis_ante_terminum_in_major._festis_per_annum--solesmes}
 (sed tempore adventu nisi tonus solemnis)
-{gabc:Psalterium/Adventu/hy—te_lucis_ante_terminum_in_adventu—solesmes_1961.1}
+{gabc:Psalterium/Adventu/hy--te_lucis_ante_terminum_in_adventu--solesmes_1961.1}
 (sed tempore Quadragesimæ nisi tonus solemnis)
 {gabc:Psalterium/Quadragesima/hy--te_lucis_ante_terminum_in_quadragesima--solesmes}
 (sed tempore Passionis)
