@@ -19,7 +19,7 @@
 {gabc:Commune/C5/hy--iste_confessor_conf._not_bishop_5-MTV-solesmes_1961}
 
 [Hymnus1M Vespera]
-{gabc:Commune/C5/hy--iste_confessor_conf_pont_in_duplicibus_minoribus-MTV-solesmes_1934}
+{gabc:Commune/C5/hy--iste_confessor_conf_non_pont_in_duplicibus_minoribus_MTV--solesmes_1934}
 (sed tonus festivus major aut tonus solemnis)
 {gabc:Commune/C5/hy--iste_confessor_conf_pont_in_duplicibus_majoribus-MTV-solesmes_1934}
 
